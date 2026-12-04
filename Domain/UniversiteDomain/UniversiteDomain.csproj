@@ -8,7 +8,6 @@
 
     <ItemGroup>
       <Folder Include="UseCases\EtudiantUseCase\Delete\" />
-      <Folder Include="UseCases\EtudiantUseCase\Get\" />
       <Folder Include="UseCases\EtudiantUseCase\Update\" />
       <Folder Include="UseCases\NoteUseCase\Delete\" />
       <Folder Include="UseCases\NoteUseCase\Get\" />
