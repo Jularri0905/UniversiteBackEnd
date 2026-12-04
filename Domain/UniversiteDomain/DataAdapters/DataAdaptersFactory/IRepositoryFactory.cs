@@ -8,6 +8,8 @@ public interface IRepositoryFactory
     IEtudiantRepository EtudiantRepository();
     IUeRepository UeRepository();
     INoteRepository NoteRepository();
+    IUniversiteUserRepository UniversiteUserRepository();
+    IUniversiteRoleRepository UniversiteRoleRepository();
     
     // Méthodes de gestion de la dadasource
     // Ce sont des méthodes qui permettent de gérer l'ensemble du data source
