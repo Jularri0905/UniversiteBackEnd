@@ -12,6 +12,8 @@ public interface IUniversiteUserRepository : IRepository<IUniversiteUser>
     Task UpdateAsync(IUniversiteUser entity, string userName, string email);
     //Récupération des rôles  d'un user
     Task<List<string>> GetRolesAsync(IUniversiteUser user);
+    //supprimer des role d'un user
+    public new Task<int> DeleteAsync(long id);
     // Vérification de laprésence d'un rôle affecté à un user
     Task<bool> IsInRoleAsync(string email, string role);
     // Vérification du mot de passe saisi par le user
