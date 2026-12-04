@@ -27,7 +27,7 @@ public class CreateParcoursUseCase(IRepositoryFactory repositoryFactory)
         ArgumentNullException.ThrowIfNull(repositoryFactory);
 
         // Nom du parcours doit contenir plus de 3 caractères
-        if (parcours.NomParcours.Length < 3) 
+        if (parcours.NomParcours.Length < 2) 
             throw new InvalidNomParcoursException(parcours.NomParcours + " incorrect - Le nom d'un parcours doit contenir plus de 3 caractères");
 
         // L'année de formation doit être exclusivement "1" ou "2"

@@ -66,9 +66,9 @@ public class CreateNoteUseCase(IRepositoryFactory repositoryFactory)
         }
 
         // Récupération du parcours de l'étudiant pour vérifier les UEs enseignées
-        var parcoursList = await repositoryFactory.ParcoursRepository().FindByConditionAsync(p => p.Id.Equals(etudiant.ParcoursSuivi));
+        var parcoursList = await repositoryFactory.ParcoursRepository().FindByConditionAsync(p => p.Id.Equals(etudiant.ParcoursSuivi.Id));
         if (parcoursList == null || parcoursList.Count == 0) 
-            throw new ParcoursNotFoundException(etudiant.ParcoursSuivi.ToString());
+            throw new ParcoursNotFoundException(etudiant.ParcoursSuivi.Id.ToString());
         
         var parcours = parcoursList[0];
 
