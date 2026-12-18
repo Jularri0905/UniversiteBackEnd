@@ -1,17 +1,24 @@
-﻿using UniversiteDomain.DataAdapters;
+﻿using Microsoft.AspNetCore.Identity;
+using UniversiteDomain.DataAdapters;
 using UniversiteDomain.DataAdapters.DataAdaptersFactory;
 using UniversiteEFDataProvider.Data;
+using UniversiteEFDataProvider.Entities;
 using UniversiteEFDataProvider.Repositories;
 
 namespace UniversiteEFDataProvider.RepositoryFactories;
 
-public class RepositoryFactory (UniversiteDbContext context): IRepositoryFactory
+public class RepositoryFactory(
+    UniversiteDbContext context,
+    UserManager<UniversiteUser> userManager,
+    RoleManager<UniversiteRole> roleManager) : IRepositoryFactory
 {
     private IParcoursRepository? _parcours;
     private IEtudiantRepository? _etudiants;
     private IUeRepository? _ues;
     private INoteRepository? _notes;
-    
+    private IUniversiteUserRepository? _universiteUsers;
+    private IUniversiteRoleRepository? _universiteRoles;
+
     public IParcoursRepository ParcoursRepository()
     {
         if (_parcours == null)
@@ -46,27 +53,41 @@ public class RepositoryFactory (UniversiteDbContext context): IRepositoryFactory
             _notes = new NoteRepository(context ?? throw new InvalidOperationException());
         }
         return _notes;
-
     }
 
     public IUniversiteUserRepository UniversiteUserRepository()
     {
-        throw new NotImplementedException();
+        if (_universiteUsers == null)
+        {
+            _universiteUsers = new UniversiteUserRepository(
+                context ?? throw new InvalidOperationException(),
+                userManager,
+                roleManager);
+        }
+        return _universiteUsers;
     }
 
     public IUniversiteRoleRepository UniversiteRoleRepository()
     {
-        throw new NotImplementedException();
+        if (_universiteRoles == null)
+        {
+            _universiteRoles = new UniversiteRoleRepository(
+                context ?? throw new InvalidOperationException(),
+                roleManager);
+        }
+        return _universiteRoles;
     }
 
     public async Task SaveChangesAsync()
     {
         context.SaveChangesAsync().Wait();
     }
+
     public async Task EnsureCreatedAsync()
     {
         context.Database.EnsureCreated();
     }
+
     public async Task EnsureDeletedAsync()
     {
         context.Database.EnsureDeleted();
