@@ -1,4 +1,5 @@
-﻿using UniversiteDomain.DataAdapters;
+﻿using Microsoft.EntityFrameworkCore;
+using UniversiteDomain.DataAdapters;
 using UniversiteDomain.Entities;
 using UniversiteEFDataProvider.Data;
 
@@ -14,6 +15,14 @@ public class EtudiantRepository(UniversiteDbContext context) : Repository<Etudia
         Parcours p = (await Context.Parcours.FindAsync(idParcours))!;
         e.ParcoursSuivi = p;
         await Context.SaveChangesAsync();
+    }
+    
+    public async Task<Etudiant?> FindEtudiantCompletAsync(long idEtudiant)
+    {
+        ArgumentNullException.ThrowIfNull(Context.Etudiants);
+        return await Context.Etudiants.Include(e => e.ParcoursSuivi)
+            .Include(e => e.Notes).ThenInclude(n=>n.Ue)
+            .FirstOrDefaultAsync(e => e.Id == idEtudiant);
     }
     
     public async Task AffecterParcoursAsync(Etudiant etudiant, Parcours parcours)

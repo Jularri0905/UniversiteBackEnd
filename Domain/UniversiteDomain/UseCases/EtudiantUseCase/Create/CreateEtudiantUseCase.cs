@@ -20,6 +20,12 @@ public class CreateEtudiantUseCase(IRepositoryFactory repositoryFactory)
         repositoryFactory.SaveChangesAsync().Wait();
         return et;
     }
+    
+    public bool IsAuthorized(string role)
+    {
+        return role.Equals(Roles.Scolarite) || role.Equals(Roles.Responsable);
+    }
+
     private async Task CheckBusinessRules(Etudiant etudiant)
     {
         ArgumentNullException.ThrowIfNull(etudiant);
